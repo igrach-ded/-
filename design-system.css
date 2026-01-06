@@ -1,0 +1,1881 @@
+/**
+ * ╔═══════════════════════════════════════════════════════════════════════════╗
+ * ║                                                                           ║
+ * ║   SMARTACCESS DESIGN SYSTEM v1.0                                          ║
+ * ║   VisionOS Cinematic Glassmorphism                                        ║
+ * ║                                                                           ║
+ * ║   Документация дизайн-системы для переиспользования в других проектах     ║
+ * ║                                                                           ║
+ * ╚═══════════════════════════════════════════════════════════════════════════╝
+ *
+ * СОДЕРЖАНИЕ:
+ * ═══════════════════════════════════════════════════════════════════════════
+ * 
+ * 1.  DESIGN TOKENS (Переменные дизайна)
+ * 2.  GLASSMORPHISM (Эффект стекла)
+ * 3.  SPECULAR HIGHLIGHTS (Блики толщины стекла)
+ * 4.  NOISE TEXTURE (Зернистость)
+ * 5.  AURORA BOREALIS (Анимированный фон)
+ * 6.  TRUE 3D PARALLAX (Многослойная глубина)
+ * 7.  DYNAMIC SHADOWS (Динамические тени)
+ * 8.  Z-STRETCH (Динамическая высота)
+ * 9.  SPRING PHYSICS (Пружинная инерция)
+ * 10. TEXT INERTIA (Инерция текста)
+ * 11. GEM BUTTON (Кнопка-леденец)
+ * 12. CHROMATIC ABERRATION (Хроматическая аберрация)
+ * 13. PULSE RINGS (Пульсирующие кольца)
+ * 14. BREATHING UI (Дышащий интерфейс)
+ * 15. MAGNETIC CURSOR (Магнитный курсор)
+ * 16. CAUSTICS (Световые узоры)
+ * 17. ELASTIC CONNECTIONS (Эластичные связи)
+ * 18. PRESSURE SENSITIVITY (Чувствительность нажатия)
+ * 19. LIQUID GLASS (Жидкое стекло)
+ * 20. CONTEXT-AWARE THEME (Контекстная тема)
+ * 21. MORPHING ICONS (Трансформация иконок)
+ * 22. STAGGERED ANIMATIONS (Каскадные анимации)
+ * 23. TYPOGRAPHY BLENDING (Типографика)
+ * 24. SOUND DESIGN (Звуковой дизайн)
+ * 25. HAPTIC FEEDBACK (Тактильная отдача)
+ * 26. MICRO-INTERACTIONS (Микровзаимодействия)
+ *
+ * ═══════════════════════════════════════════════════════════════════════════
+ */
+
+
+/**
+ * ═══════════════════════════════════════════════════════════════════════════
+ * 1. DESIGN TOKENS (Переменные дизайна)
+ * ═══════════════════════════════════════════════════════════════════════════
+ *
+ * НАЗНАЧЕНИЕ:
+ * Централизованное хранение всех цветов, размеров и параметров.
+ * Позволяет менять весь дизайн, изменив переменные в одном месте.
+ *
+ * ПРИМЕНЕНИЕ:
+ * - Определите в :root
+ * - Используйте через var(--имя-переменной)
+ * - Группируйте по категориям: цвета, размеры, тени, анимации
+ */
+
+:root {
+  /* ─── Цвета стекла ─── */
+  --glass-bg: rgba(30, 30, 40, 0.65);           /* Фон стеклянных элементов */
+  --glass-border: rgba(255, 255, 255, 0.12);    /* Граница стекла */
+  --glass-blur: 40px;                            /* Сила размытия */
+  --glass-saturation: 180%;                      /* Насыщенность под стеклом */
+
+  /* ─── Акцентные цвета ─── */
+  --accent-cyan: #00d4ff;                        /* Основной акцент */
+  --accent-magenta: #ff00aa;                     /* Вторичный акцент */
+  --accent-violet: #8b5cf6;                      /* Третичный акцент */
+  --accent-green: #00ff88;                       /* Успех/активность */
+  --accent-orange: #ff9500;                      /* Предупреждение */
+  --accent-pink: #ff2d55;                        /* Ошибка */
+
+  /* ─── Текст ─── */
+  --text-primary: rgba(255, 255, 255, 0.95);    /* Основной текст */
+  --text-secondary: rgba(255, 255, 255, 0.6);   /* Вторичный текст */
+  --text-muted: rgba(255, 255, 255, 0.4);       /* Приглушённый текст */
+
+  /* ─── 3D Параметры ─── */
+  --perspective: 1200px;                         /* Глубина перспективы */
+  --max-rotation: 12deg;                         /* Максимальный угол наклона */
+  --parallax-intensity: 1.0;                     /* Множитель параллакса */
+
+  /* ─── Анимации ─── */
+  --spring-easing: cubic-bezier(0.175, 0.885, 0.32, 1.275);  /* Пружинный эффект */
+  --smooth-easing: cubic-bezier(0.4, 0, 0.2, 1);             /* Плавное движение */
+  --bounce-easing: cubic-bezier(0.68, -0.55, 0.265, 1.55);   /* С отскоком */
+}
+
+
+/**
+ * ═══════════════════════════════════════════════════════════════════════════
+ * 2. GLASSMORPHISM (Эффект стекла)
+ * ═══════════════════════════════════════════════════════════════════════════
+ *
+ * НАЗНАЧЕНИЕ:
+ * Создание полупрозрачных "матовых" поверхностей как в VisionOS/iOS.
+ * Фон под стеклом размывается и становится более насыщенным.
+ *
+ * КЛЮЧЕВЫЕ СВОЙСТВА:
+ * - background: полупрозрачный цвет (0.5-0.8 opacity)
+ * - backdrop-filter: blur() + saturate()
+ * - border: тонкая светлая граница
+ *
+ * ПАРАМЕТРЫ ДЛЯ НАСТРОЙКИ:
+ * - Прозрачность фона: 0.4 (лёгкое) → 0.8 (плотное)
+ * - Blur: 10px (слабый) → 60px (сильный)
+ * - Saturate: 100% (без изменений) → 200% (насыщенный)
+ *
+ * СОВМЕСТИМОСТЬ:
+ * - Chrome 76+, Safari 9+, Firefox 103+
+ * - Используйте -webkit-backdrop-filter для Safari
+ */
+
+.glass-card {
+  /* Полупрозрачный фон */
+  background: rgba(30, 30, 40, 0.65);
+  
+  /* Размытие и насыщение фона ПОД элементом */
+  backdrop-filter: blur(40px) saturate(180%);
+  -webkit-backdrop-filter: blur(40px) saturate(180%); /* Safari */
+  
+  /* Тонкая светлая граница для выделения */
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  
+  /* Скругление углов */
+  border-radius: 24px;
+}
+
+/* Вариации интенсивности */
+.glass-light {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px) saturate(150%);
+}
+
+.glass-heavy {
+  background: rgba(20, 20, 30, 0.85);
+  backdrop-filter: blur(60px) saturate(200%);
+}
+
+
+/**
+ * ═══════════════════════════════════════════════════════════════════════════
+ * 3. SPECULAR HIGHLIGHTS (Блики толщины стекла)
+ * ═══════════════════════════════════════════════════════════════════════════
+ *
+ * НАЗНАЧЕНИЕ:
+ * Создание иллюзии "толщины" стекла через внутренние блики.
+ * Как будто свет падает сверху и создаёт блик на верхней грани.
+ *
+ * ТЕХНИКА:
+ * - inset box-shadow сверху (светлый) — имитация блика
+ * - inset box-shadow снизу (тёмный) — имитация тени
+ * - Тонкая внешняя обводка для дополнительного объёма
+ *
+ * ПАРАМЕТРЫ:
+ * - Яркость верхнего блика: 0.2-0.5 opacity
+ * - Интенсивность нижней тени: 0.1-0.3 opacity
+ */
+
+.specular-glass {
+  box-shadow: 
+    /* Блик сверху — свет падает на верхнюю грань */
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.4),
+    
+    /* Тень снизу — нижняя грань в тени */
+    inset 0 -1px 0 0 rgba(0, 0, 0, 0.2),
+    
+    /* Внешняя глубокая тень */
+    0 10px 40px rgba(0, 0, 0, 0.25),
+    
+    /* Тонкая обводка для чёткости */
+    0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+/* Усиленный вариант для выпуклых элементов (кнопки) */
+.specular-convex {
+  box-shadow: 
+    inset 0 2px 4px rgba(255, 255, 255, 0.15),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.2),
+    0 15px 50px rgba(0, 0, 0, 0.3);
+}
+
+
+/**
+ * ═══════════════════════════════════════════════════════════════════════════
+ * 4. NOISE TEXTURE (Зернистость)
+ * ═══════════════════════════════════════════════════════════════════════════
+ *
+ * НАЗНАЧЕНИЕ:
+ * Добавление микро-текстуры к стеклянным поверхностям.
+ * Стекло не должно быть идеально гладким — зернистость добавляет тактильность.
+ *
+ * ТЕХНИКА:
+ * - SVG с feTurbulence генерирует шум
+ * - Конвертируется в base64 для инлайна
+ * - Накладывается через ::after или отдельный div
+ * - mix-blend-mode: overlay для мягкого смешивания
+ *
+ * ПАРАМЕТРЫ:
+ * - baseFrequency: 0.5-1.0 (размер зерна)
+ * - numOctaves: 3-5 (детализация)
+ * - opacity: 0.03-0.1 (интенсивность)
+ */
+
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  
+  /* Интенсивность шума */
+  opacity: 0.07;
+  
+  /* Режим смешивания — мягко накладывается */
+  mix-blend-mode: overlay;
+  
+  /* 
+   * SVG шум в base64
+   * Параметры внутри SVG:
+   * - type="fractalNoise" — тип шума
+   * - baseFrequency="0.8" — размер зерна
+   * - numOctaves="4" — уровень детализации
+   */
+  background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIj48ZmlsdGVyIGlkPSJuIj48ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iMC44IiBudW1PY3RhdmVzPSI0IiBzdGl0Y2hUaWxlcz0ic3RpdGNoIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsdGVyPSJ1cmwoI24pIiBvcGFjaXR5PSIxIi8+PC9zdmc+');
+  background-repeat: repeat;
+}
+
+/* 
+ * Генерация своего SVG шума:
+ * 
+ * <svg xmlns="http://www.w3.org/2000/svg" width="300" height="300">
+ *   <filter id="n">
+ *     <feTurbulence 
+ *       type="fractalNoise" 
+ *       baseFrequency="0.8" 
+ *       numOctaves="4" 
+ *       stitchTiles="stitch"
+ *     />
+ *   </filter>
+ *   <rect width="100%" height="100%" filter="url(#n)" opacity="1"/>
+ * </svg>
+ *
+ * Конвертируйте в base64: btoa(svg_string)
+ */
+
+
+/**
+ * ═══════════════════════════════════════════════════════════════════════════
+ * 5. AURORA BOREALIS (Анимированный фон)
+ * ═══════════════════════════════════════════════════════════════════════════
+ *
+ * НАЗНАЧЕНИЕ:
+ * Живой, "дышащий" фон из цветных градиентных пятен.
+ * Создаёт глубину и атмосферу.
+ *
+ * ТЕХНИКА:
+ * - 3-4 абсолютно позиционированных div'а (blob)
+ * - Каждый — radial-gradient с ярким цветом
+ * - filter: blur() для мягких краёв
+ * - mix-blend-mode: screen для светлого смешивания
+ * - Анимация: движение (float) + изменение формы (morph)
+ *
+ * ПАРАМЕТРЫ:
+ * - Размер blob: 200-400px
+ * - Blur: 60-100px
+ * - Opacity: 0.4-0.7
+ * - Длительность анимации: 10-25s
+ */
+
+.aurora-container {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+  
+  /* Базовый тёмный фон */
+  background: linear-gradient(135deg, #0a0a0f 0%, #0f0f1a 50%, #0a0a0f 100%);
+}
+
+.aurora-blob {
+  position: absolute;
+  border-radius: 50%;
+  
+  /* Размытие краёв */
+  filter: blur(80px);
+  
+  /* Прозрачность */
+  opacity: 0.6;
+  
+  /* Режим смешивания — светлые цвета складываются */
+  mix-blend-mode: screen;
+  
+  /* Оптимизация для анимации */
+  will-change: transform;
+}
+
+/* Отдельные blob'ы с разными цветами и позициями */
+.blob-cyan {
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, #00d4ff 0%, transparent 70%);
+  top: -100px;
+  left: -50px;
+  animation: 
+    float1 12s ease-in-out infinite,
+    morph1 18s ease-in-out infinite;
+}
+
+.blob-magenta {
+  width: 350px;
+  height: 350px;
+  background: radial-gradient(circle, #ff00aa 0%, transparent 70%);
+  bottom: -120px;
+  right: -80px;
+  animation: 
+    float2 15s ease-in-out infinite,
+    morph2 20s ease-in-out infinite;
+}
+
+.blob-violet {
+  width: 250px;
+  height: 250px;
+  background: radial-gradient(circle, #8b5cf6 0%, transparent 70%);
+  top: 50%;
+  left: 60%;
+  animation: 
+    float3 10s ease-in-out infinite,
+    morph3 14s ease-in-out infinite;
+}
+
+.blob-green {
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, #00ff88 0%, transparent 70%);
+  top: 20%;
+  right: 20%;
+  opacity: 0.4;
+  animation: 
+    float4 18s ease-in-out infinite,
+    morph4 22s ease-in-out infinite;
+}
+
+/* Анимации движения */
+@keyframes float1 {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  25% { transform: translate(30px, 40px) rotate(5deg); }
+  50% { transform: translate(-20px, 60px) rotate(-5deg); }
+  75% { transform: translate(40px, 20px) rotate(3deg); }
+}
+
+@keyframes float2 {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  33% { transform: translate(-40px, -30px) rotate(-8deg); }
+  66% { transform: translate(30px, -50px) rotate(5deg); }
+}
+
+@keyframes float3 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-60px, 40px) scale(1.2); }
+}
+
+@keyframes float4 {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(50px, -30px); }
+  75% { transform: translate(-30px, 50px); }
+}
+
+/* Анимации изменения формы (морфинг) */
+@keyframes morph1 {
+  0%, 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+  50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+}
+
+@keyframes morph2 {
+  0%, 100% { border-radius: 40% 60% 60% 40% / 60% 30% 70% 40%; }
+  50% { border-radius: 60% 40% 30% 70% / 40% 50% 60% 50%; }
+}
+
+@keyframes morph3 {
+  0%, 100% { border-radius: 50% 50% 50% 50%; }
+  25% { border-radius: 60% 40% 60% 40%; }
+  75% { border-radius: 40% 60% 40% 60%; }
+}
+
+@keyframes morph4 {
+  0%, 100% { border-radius: 45% 55% 55% 45%; }
+  50% { border-radius: 55% 45% 45% 55%; }
+}
+
+
+/**
+ * ═══════════════════════════════════════════════════════════════════════════
+ * 6. TRUE 3D PARALLAX (Многослойная глубина)
+ * ═══════════════════════════════════════════════════════════════════════════
+ *
+ * НАЗНАЧЕНИЕ:
+ * Создание настоящего 3D-пространства, где каждый элемент
+ * находится на своей глубине и двигается с разной скоростью.
+ *
+ * ТЕХНИКА:
+ * - perspective на родительском контейнере
+ * - transform-style: preserve-3d для сохранения 3D
+ * - translateZ() для каждого элемента — разная глубина
+ * - Параллакс через translateX/Y пропорционально глубине
+ *
+ * ИЕРАРХИЯ ГЛУБИНЫ (рекомендуемая):
+ * ┌────────────────────────────────────────────────────────┐
+ * │ 45-60px  │ CTA кнопки (главное действие)              │
+ * │ 20-35px  │ Иконки, важные элементы                    │
+ * │ 10-20px  │ Заголовки                                  │
+ * │  5-10px  │ Контент (карточки, списки)                 │
+ * │  2-5px   │ Вторичная информация                       │
+ * │  0px     │ Базовый слой (карточка/контейнер)          │
+ * │ -0.2-0.5 │ Фон (обратный параллакс)                   │
+ * └────────────────────────────────────────────────────────┘
+ *
+ * ПАРАЛЛАКС МНОЖИТЕЛИ (factor):
+ * - Ближние элементы: 1.5-2.5x (двигаются быстрее)
+ * - Средние элементы: 1.0-1.3x
+ * - Дальние элементы: 0.8-1.0x (двигаются медленнее)
+ * - Фон: -0.2 до -0.5x (двигается в обратную сторону)
+ */
+
+.scene-3d {
+  /* Глубина перспективы — меньше = сильнее эффект */
+  perspective: 1200px;
+  
+  /* Сохранять 3D для дочерних элементов */
+  transform-style: preserve-3d;
+}
+
+.layer-cta {
+  /* Главная кнопка — ближе всего к пользователю */
+  transform: translateZ(45px);
+  --parallax-factor: 1.7;
+}
+
+.layer-primary {
+  /* Важные элементы — высоко */
+  transform: translateZ(20px);
+  --parallax-factor: 1.4;
+}
+
+.layer-secondary {
+  /* Контент — средний уровень */
+  transform: translateZ(10px);
+  --parallax-factor: 1.2;
+}
+
+.layer-tertiary {
+  /* Вторичная информация */
+  transform: translateZ(5px);
+  --parallax-factor: 1.0;
+}
+
+.layer-background {
+  /* Фон — обратный параллакс */
+  --parallax-factor: -0.3;
+}
+
+/*
+ * JavaScript для параллакса:
+ *
+ * function updateParallax(tiltX, tiltY) {
+ *   layers.forEach(layer => {
+ *     const factor = layer.dataset.parallaxFactor;
+ *     const offsetX = tiltX * factor * 0.5;
+ *     const offsetY = tiltY * factor * 0.5;
+ *     layer.style.transform = `
+ *       translateZ(${layer.dataset.baseZ}px)
+ *       translateX(${offsetX}px)
+ *       translateY(${-offsetY}px)
+ *     `;
+ *   });
+ * }
+ */
+
+
+/**
+ * ═══════════════════════════════════════════════════════════════════════════
+ * 7. DYNAMIC SHADOWS (Динамические тени)
+ * ═══════════════════════════════════════════════════════════════════════════
+ *
+ * НАЗНАЧЕНИЕ:
+ * Тени появляются и меняют направление в зависимости от наклона.
+ * В покое теней нет — только при взаимодействии.
+ *
+ * ПРИНЦИП:
+ * - Смещение тени противоположно направлению наклона
+ * - Чем сильнее наклон — тем контрастнее тень
+ * - Blur тени увеличивается с наклоном
+ *
+ * ФОРМУЛА:
+ * shadowX = -tiltX * multiplier
+ * shadowY = tiltY * multiplier
+ * blur = tiltIntensity * maxBlur
+ * opacity = tiltIntensity * maxOpacity
+ */
+
+/*
+ * JavaScript реализация:
+ *
+ * function calculateDynamicShadows(tiltX, tiltY, maxRotation) {
+ *   // Интенсивность наклона (0-1)
+ *   const tiltIntensity = Math.sqrt(tiltX*tiltX + tiltY*tiltY) / maxRotation;
+ *   
+ *   // Параметры тени
+ *   const shadowX = -tiltX * 1.5;        // Противоположно наклону
+ *   const shadowY = tiltY * 1.5;
+ *   const blur = tiltIntensity * 40;     // Максимум 40px blur
+ *   const opacity = tiltIntensity * 0.5; // Максимум 0.5 opacity
+ *   
+ *   return { shadowX, shadowY, blur, opacity, tiltIntensity };
+ * }
+ *
+ * // Применение
+ * element.style.boxShadow = `
+ *   ${shadow.shadowX}px ${shadow.shadowY}px ${shadow.blur}px rgba(0,0,0,${shadow.opacity})
+ * `;
+ *
+ * РЕКОМЕНДУЕМЫЕ МНОЖИТЕЛИ:
+ * - Карточка: 1.5x
+ * - Кнопка: 2.0x
+ * - Мелкие элементы: 0.8x
+ */
+
+
+/**
+ * ═══════════════════════════════════════════════════════════════════════════
+ * 8. Z-STRETCH (Динамическая высота)
+ * ═══════════════════════════════════════════════════════════════════════════
+ *
+ * НАЗНАЧЕНИЕ:
+ * При наклоне элементы "вытягиваются" — увеличивают свою Z-позицию.
+ * Создаёт ощущение эластичности интерфейса.
+ *
+ * ФОРМУЛА:
+ * dynamicZ = baseZ * (1 + tiltIntensity * zStretch + velocityIntensity * zStretch * 0.5)
+ *
+ * ПАРАМЕТРЫ:
+ * - zStretch: 0.10-0.25 (10-25% увеличение при максимальном наклоне)
+ * - velocityIntensity добавляет дополнительно 50% эффекта при быстром движении
+ *
+ * РЕКОМЕНДУЕМЫЕ ЗНАЧЕНИЯ zStretch:
+ * - CTA кнопка: 0.25 (сильное вытягивание)
+ * - Иконки: 0.20
+ * - Заголовки: 0.15
+ * - Контент: 0.10
+ * - Футер: 0.05 (минимальное)
+ */
+
+/*
+ * JavaScript реализация:
+ *
+ * const layers = [
+ *   { el: button,  baseZ: 45, factor: 1.7, zStretch: 0.25 },
+ *   { el: logoIcon, baseZ: 14, factor: 1.5, zStretch: 0.20 },
+ *   { el: title,   baseZ: 8,  factor: 1.2, zStretch: 0.15 },
+ *   { el: content, baseZ: 5,  factor: 1.0, zStretch: 0.10 },
+ *   { el: footer,  baseZ: 2,  factor: 0.9, zStretch: 0.05 },
+ * ];
+ *
+ * layers.forEach(layer => {
+ *   const dynamicZ = layer.baseZ * (1 + tiltIntensity * layer.zStretch);
+ *   layer.el.style.transform = `translateZ(${dynamicZ}px)`;
+ * });
+ */
+
+
+/**
+ * ═══════════════════════════════════════════════════════════════════════════
+ * 9. SPRING PHYSICS (Пружинная инерция)
+ * ═══════════════════════════════════════════════════════════════════════════
+ *
+ * НАЗНАЧЕНИЕ:
+ * Физически достоверное движение элементов:
+ * - Не останавливаются мгновенно
+ * - "Проскакивают" цель (overshoot)
+ * - Возвращаются с затухающими колебаниями
+ *
+ * ФОРМУЛА ПРУЖИНЫ:
+ * force = (target - current) * stiffness
+ * velocity += force / mass
+ * velocity *= damping
+ * current += velocity
+ *
+ * ПАРАМЕТРЫ:
+ * - stiffness (0.05-0.15): жёсткость пружины
+ *   - Меньше = мягче, медленнее догоняет
+ *   - Больше = жёстче, быстрее реагирует
+ *
+ * - damping (0.7-0.9): затухание
+ *   - Меньше = дольше колеблется
+ *   - Больше = быстрее останавливается
+ *
+ * - mass (0.8-1.5): масса
+ *   - Больше = сильнее инерция, медленнее разгон
+ */
+
+/*
+ * JavaScript реализация:
+ *
+ * const spring = {
+ *   stiffness: 0.08,   // Жёсткость
+ *   damping: 0.75,     // Затухание
+ *   mass: 1.2          // Масса
+ * };
+ *
+ * let current = 0, target = 0, velocity = 0;
+ *
+ * function animate() {
+ *   // Вычисление силы
+ *   const force = (target - current) * spring.stiffness;
+ *   
+ *   // Применение силы с учётом массы
+ *   velocity += force / spring.mass;
+ *   
+ *   // Затухание скорости (трение)
+ *   velocity *= spring.damping;
+ *   
+ *   // Обновление позиции
+ *   current += velocity;
+ *   
+ *   requestAnimationFrame(animate);
+ * }
+ *
+ * ПРЕСЕТЫ:
+ * 
+ * // Упругий (много колебаний)
+ * const bouncy = { stiffness: 0.1, damping: 0.6, mass: 1.0 };
+ *
+ * // Мягкий (плавное движение)
+ * const gentle = { stiffness: 0.04, damping: 0.85, mass: 1.5 };
+ *
+ * // Резкий (быстрая реакция)
+ * const snappy = { stiffness: 0.15, damping: 0.8, mass: 0.8 };
+ */
+
+
+/**
+ * ═══════════════════════════════════════════════════════════════════════════
+ * 10. TEXT INERTIA (Инерция текста)
+ * ═══════════════════════════════════════════════════════════════════════════
+ *
+ * НАЗНАЧЕНИЕ:
+ * Текст внутри элементов слегка "отстаёт" от движения контейнера.
+ * Создаёт ощущение массы и физичности.
+ *
+ * ОСОБЕННОСТЬ:
+ * Каждый текстовый элемент имеет УНИКАЛЬНУЮ физику:
+ * - Рандомизированные параметры пружины
+ * - Разные задержки реакции
+ * - Разные максимальные смещения
+ *
+ * ПАРАМЕТРЫ ДЛЯ РАНДОМИЗАЦИИ:
+ * - stiffness: 0.06-0.10 (случайно для каждого элемента)
+ * - damping: 0.80-0.88
+ * - delay: 0-0.3 (фактор задержки)
+ * - maxOffset: 2-4px
+ */
+
+.inertia-text {
+  display: inline-block;
+  transition: transform 0.1s ease-out;
+}
+
+/*
+ * JavaScript реализация:
+ *
+ * // Инициализация уникальной физики для каждого элемента
+ * const inertiaElements = [];
+ * 
+ * document.querySelectorAll('.inertia-text').forEach((el, i) => {
+ *   inertiaElements.push({
+ *     el: el,
+ *     x: 0, y: 0,
+ *     vx: 0, vy: 0,
+ *     
+ *     // Рандомизированные параметры
+ *     stiffness: 0.06 + Math.random() * 0.04,    // 0.06-0.10
+ *     damping: 0.80 + Math.random() * 0.08,      // 0.80-0.88
+ *     delay: Math.random() * 0.3,                // 0-0.3
+ *     maxOffset: 2 + Math.random() * 2           // 2-4px
+ *   });
+ * });
+ *
+ * // В анимационном цикле
+ * inertiaElements.forEach(item => {
+ *   // Задержанная цель
+ *   const delayedTargetX = currentX * (1 - item.delay);
+ *   const delayedTargetY = currentY * (1 - item.delay);
+ *   
+ *   // Пружинная физика
+ *   item.vx += (delayedTargetX - item.x) * item.stiffness;
+ *   item.vy += (delayedTargetY - item.y) * item.stiffness;
+ *   item.vx *= item.damping;
+ *   item.vy *= item.damping;
+ *   item.x += item.vx;
+ *   item.y += item.vy;
+ *   
+ *   // Смещение текста
+ *   const offsetX = Math.max(-item.maxOffset, Math.min(item.maxOffset, (currentX - item.x) * 0.5));
+ *   const offsetY = Math.max(-item.maxOffset, Math.min(item.maxOffset, (currentY - item.y) * 0.5));
+ *   
+ *   item.el.style.transform = `translate(${offsetX}px, ${-offsetY}px)`;
+ * });
+ */
+
+
+/**
+ * ═══════════════════════════════════════════════════════════════════════════
+ * 11. GEM BUTTON (Кнопка-леденец)
+ * ═══════════════════════════════════════════════════════════════════════════
+ *
+ * НАЗНАЧЕНИЕ:
+ * Кнопка выглядит как драгоценный камень или леденец —
+ * полупрозрачная, с внутренним свечением и бликами.
+ *
+ * ТЕХНИКА:
+ * - Несколько слоёв градиентов
+ * - ::before для внутренней поверхности
+ * - ::after для блика сверху
+ * - Сложные тени для объёма
+ * - Анимация нажатия с пружинным эффектом
+ */
+
+.gem-button {
+  position: relative;
+  border: none;
+  cursor: pointer;
+  
+  /* Внешний слой — основа */
+  background: linear-gradient(
+    145deg,
+    rgba(60, 60, 80, 0.9) 0%,
+    rgba(30, 30, 45, 0.95) 100%
+  );
+  
+  /* Стеклянность */
+  backdrop-filter: blur(20px) saturate(200%);
+  -webkit-backdrop-filter: blur(20px) saturate(200%);
+  
+  /* Объёмные тени */
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 0.1),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.2),
+    0 0 0 1px rgba(255, 255, 255, 0.1);
+  
+  /* Пружинная анимация */
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  
+  /* Отключение выделения */
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Внутренняя поверхность */
+.gem-button::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border-radius: inherit;
+  
+  background: linear-gradient(
+    145deg,
+    rgba(45, 45, 60, 0.95) 0%,
+    rgba(25, 25, 35, 0.98) 100%
+  );
+  
+  box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.08);
+}
+
+/* Блик сверху */
+.gem-button::after {
+  content: '';
+  position: absolute;
+  top: 10px;
+  left: 20%;
+  width: 60%;
+  height: 35%;
+  border-radius: 50%;
+  
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.12) 0%,
+    transparent 100%
+  );
+}
+
+/* Состояние при наведении */
+.gem-button:hover {
+  transform: scale(1.03);
+}
+
+/* Состояние при нажатии */
+.gem-button:active {
+  transform: scale(0.97);
+  transition: all 0.1s ease;
+}
+
+/* Активное состояние (включено) */
+.gem-button.active {
+  background: linear-gradient(
+    145deg,
+    rgba(0, 180, 220, 0.4) 0%,
+    rgba(100, 60, 180, 0.4) 100%
+  );
+}
+
+.gem-button.active::before {
+  background: linear-gradient(
+    145deg,
+    rgba(0, 160, 200, 0.5) 0%,
+    rgba(80, 40, 160, 0.5) 100%
+  );
+}
+
+
+/**
+ * ═══════════════════════════════════════════════════════════════════════════
+ * 12. CHROMATIC ABERRATION (Хроматическая аберрация)
+ * ═══════════════════════════════════════════════════════════════════════════
+ *
+ * НАЗНАЧЕНИЕ:
+ * Текст "расслаивается" на цветовые каналы как через призму.
+ * Создаёт футуристичный, голографический эффект.
+ *
+ * ТЕХНИКА:
+ * - text-shadow с разными цветами, смещёнными в разные стороны
+ * - Красный канал влево, голубой вправо
+ * - Дополнительное свечение для яркости
+ */
+
+.chromatic-text {
+  text-shadow: 
+    /* Красный канал — смещён влево */
+    -1px 0 0 rgba(255, 0, 100, 0.3),
+    
+    /* Голубой канал — смещён вправо */
+    1px 0 0 rgba(0, 255, 200, 0.3),
+    
+    /* Свечение */
+    0 0 15px rgba(0, 212, 255, 0.4);
+}
+
+/* Усиленная версия */
+.chromatic-text-strong {
+  text-shadow: 
+    -2px 0 0 rgba(255, 0, 100, 0.5),
+    2px 0 0 rgba(0, 255, 200, 0.5),
+    0 0 20px rgba(0, 212, 255, 0.6);
+}
+
+/* Анимированная версия */
+.chromatic-text-animated {
+  animation: chromaticPulse 2s ease-in-out infinite;
+}
+
+@keyframes chromaticPulse {
+  0%, 100% {
+    text-shadow: 
+      -1px 0 0 rgba(255, 0, 100, 0.3),
+      1px 0 0 rgba(0, 255, 200, 0.3),
+      0 0 15px rgba(0, 212, 255, 0.4);
+  }
+  50% {
+    text-shadow: 
+      -2px 0 0 rgba(255, 0, 100, 0.5),
+      2px 0 0 rgba(0, 255, 200, 0.5),
+      0 0 25px rgba(0, 212, 255, 0.6);
+  }
+}
+
+
+/**
+ * ═══════════════════════════════════════════════════════════════════════════
+ * 13. PULSE RINGS (Пульсирующие кольца)
+ * ═══════════════════════════════════════════════════════════════════════════
+ *
+ * НАЗНАЧЕНИЕ:
+ * Анимированные кольца, расходящиеся от элемента.
+ * Создают ощущение "живой" энергии.
+ *
+ * ТЕХНИКА:
+ * - Абсолютно позиционированные элементы с border
+ * - Анимация scale + opacity
+ * - Несколько колец с разной фазой для непрерывности
+ */
+
+.pulse-ring {
+  position: absolute;
+  inset: -15px;
+  border-radius: 50%;
+  border: 2px solid var(--accent-cyan);
+  opacity: 0;
+  pointer-events: none;
+  animation: pulseRing 2s ease-out infinite;
+}
+
+/* Второе кольцо с другим цветом и смещённой фазой */
+.pulse-ring-2 {
+  position: absolute;
+  inset: -15px;
+  border-radius: 50%;
+  border: 1px solid var(--accent-violet);
+  opacity: 0;
+  pointer-events: none;
+  animation: pulseRing 2s ease-out infinite 0.5s; /* Задержка 0.5s */
+}
+
+/* Третье кольцо */
+.pulse-ring-3 {
+  position: absolute;
+  inset: -15px;
+  border-radius: 50%;
+  border: 1px solid var(--accent-magenta);
+  opacity: 0;
+  pointer-events: none;
+  animation: pulseRing 2s ease-out infinite 1s; /* Задержка 1s */
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+
+/**
+ * ═══════════════════════════════════════════════════════════════════════════
+ * 14. BREATHING UI (Дышащий интерфейс)
+ * ═══════════════════════════════════════════════════════════════════════════
+ *
+ * НАЗНАЧЕНИЕ:
+ * Когда пользователь не взаимодействует, интерфейс "дышит" —
+ * каждый элемент плавно пульсирует со своей задержкой.
+ *
+ * ТЕХНИКА:
+ * - Отслеживание времени последнего взаимодействия
+ * - Активация после 3 секунд бездействия
+ * - Уникальная анимация для каждого типа элемента
+ * - Разные animation-delay для эффекта "волны"
+ */
+
+.scene.breathing .glass-card {
+  animation: breathCard 4s ease-in-out infinite;
+}
+
+.scene.breathing .toggle-btn {
+  animation: breathButton 4s ease-in-out infinite 0.2s;
+}
+
+.scene.breathing .logo-icon {
+  animation: breathIcon 4s ease-in-out infinite 0.4s;
+}
+
+.scene.breathing .logo-text h1 {
+  animation: breathText 4s ease-in-out infinite 0.3s;
+}
+
+.scene.breathing .status-badge {
+  animation: breathBadge 4s ease-in-out infinite 0.35s;
+}
+
+.scene.breathing .section-title {
+  animation: breathText 4s ease-in-out infinite 0.6s;
+}
+
+/* Каскадные задержки для чипов */
+.scene.breathing .domain-chip:nth-child(1) { animation: breathChip 4s ease-in-out infinite 0.1s; }
+.scene.breathing .domain-chip:nth-child(2) { animation: breathChip 4s ease-in-out infinite 0.2s; }
+.scene.breathing .domain-chip:nth-child(3) { animation: breathChip 4s ease-in-out infinite 0.3s; }
+.scene.breathing .domain-chip:nth-child(4) { animation: breathChip 4s ease-in-out infinite 0.4s; }
+.scene.breathing .domain-chip:nth-child(5) { animation: breathChip 4s ease-in-out infinite 0.5s; }
+.scene.breathing .domain-chip:nth-child(6) { animation: breathChip 4s ease-in-out infinite 0.6s; }
+
+.scene.breathing .connection-info {
+  animation: breathInfo 4s ease-in-out infinite 0.7s;
+}
+
+.scene.breathing .footer {
+  animation: breathFooter 4s ease-in-out infinite 0.8s;
+}
+
+/* Анимации дыхания */
+@keyframes breathCard {
+  0%, 100% { transform: scale(1) translateZ(0); }
+  50% { transform: scale(1.005) translateZ(3px); }
+}
+
+@keyframes breathButton {
+  0%, 100% { transform: translateZ(45px) scale(1); }
+  50% { transform: translateZ(55px) scale(1.02); }
+}
+
+@keyframes breathIcon {
+  0%, 100% { transform: translateZ(14px) scale(1) rotate(0deg); }
+  50% { transform: translateZ(20px) scale(1.05) rotate(3deg); }
+}
+
+@keyframes breathText {
+  0%, 100% { transform: translateZ(8px); opacity: 1; }
+  50% { transform: translateZ(14px); opacity: 0.9; }
+}
+
+@keyframes breathBadge {
+  0%, 100% { transform: translateZ(8px) scale(1); }
+  50% { transform: translateZ(14px) scale(1.03); }
+}
+
+@keyframes breathChip {
+  0%, 100% { transform: translateZ(8px) scale(1); }
+  50% { transform: translateZ(14px) scale(1.02); }
+}
+
+@keyframes breathInfo {
+  0%, 100% { transform: translateZ(5px); opacity: 1; }
+  50% { transform: translateZ(10px); opacity: 0.95; }
+}
+
+@keyframes breathFooter {
+  0%, 100% { transform: translateZ(2px); opacity: 0.5; }
+  50% { transform: translateZ(6px); opacity: 0.6; }
+}
+
+/*
+ * JavaScript для управления breathing:
+ *
+ * let lastInteraction = Date.now();
+ * let isBreathing = false;
+ *
+ * function startBreathing() {
+ *   if (!isBreathing) {
+ *     isBreathing = true;
+ *     scene.classList.add('breathing');
+ *   }
+ * }
+ *
+ * function stopBreathing() {
+ *   isBreathing = false;
+ *   scene.classList.remove('breathing');
+ * }
+ *
+ * function checkIdleState() {
+ *   if (Date.now() - lastInteraction > 3000 && !isBreathing) {
+ *     startBreathing();
+ *   }
+ * }
+ *
+ * // Сброс при взаимодействии
+ * document.addEventListener('mousemove', () => {
+ *   lastInteraction = Date.now();
+ *   stopBreathing();
+ * });
+ *
+ * setInterval(checkIdleState, 1000);
+ */
+
+
+/**
+ * ═══════════════════════════════════════════════════════════════════════════
+ * 15. MAGNETIC CURSOR (Магнитный курсор)
+ * ═══════════════════════════════════════════════════════════════════════════
+ *
+ * НАЗНАЧЕНИЕ:
+ * Кастомный курсор, который притягивается к интерактивным элементам.
+ * Улучшает UX на десктопе.
+ *
+ * ТЕХНИКА:
+ * - Кастомный div следует за курсором
+ * - При приближении к target — притягивается к центру
+ * - Изменяет размер и цвет при притяжении
+ */
+
+.magnetic-cursor {
+  position: fixed;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--accent-cyan);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0;
+  
+  /* Плавное следование */
+  transition: 
+    transform 0.08s ease-out,
+    width 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+    height 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+    opacity 0.3s ease,
+    border-color 0.2s ease,
+    background 0.2s ease;
+  
+  /* Свечение */
+  background: rgba(0, 212, 255, 0.15);
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.4);
+}
+
+.magnetic-cursor.visible {
+  opacity: 1;
+}
+
+/* Состояние притяжения */
+.magnetic-cursor.attracted {
+  width: 80px;
+  height: 80px;
+  border-color: var(--accent-magenta);
+  background: rgba(255, 0, 170, 0.2);
+  box-shadow: 
+    0 0 40px rgba(255, 0, 170, 0.5),
+    inset 0 0 25px rgba(255, 0, 170, 0.15);
+}
+
+/* Элементы, которые притягивают курсор */
+.magnetic-target {
+  /* Маркер для JavaScript */
+}
+
+/*
+ * JavaScript реализация:
+ *
+ * const cursor = document.querySelector('.magnetic-cursor');
+ * const targets = document.querySelectorAll('.magnetic-target');
+ * let cursorX = 0, cursorY = 0;
+ * let targetX = 0, targetY = 0;
+ *
+ * document.addEventListener('mousemove', (e) => {
+ *   cursor.classList.add('visible');
+ *   targetX = e.clientX;
+ *   targetY = e.clientY;
+ *   
+ *   let attracted = false;
+ *   
+ *   targets.forEach(target => {
+ *     const rect = target.getBoundingClientRect();
+ *     const centerX = rect.left + rect.width / 2;
+ *     const centerY = rect.top + rect.height / 2;
+ *     const distance = Math.sqrt((e.clientX - centerX)**2 + (e.clientY - centerY)**2);
+ *     
+ *     // Порог притяжения
+ *     const threshold = Math.max(rect.width, rect.height) * 1.5;
+ *     
+ *     if (distance < threshold) {
+ *       attracted = true;
+ *       
+ *       // Притяжение к центру
+ *       const pullStrength = Math.pow(1 - (distance / threshold), 2);
+ *       targetX += (centerX - e.clientX) * pullStrength * 0.8;
+ *       targetY += (centerY - e.clientY) * pullStrength * 0.8;
+ *     }
+ *   });
+ *   
+ *   cursor.classList.toggle('attracted', attracted);
+ * });
+ *
+ * // Плавное следование
+ * function animateCursor() {
+ *   cursorX += (targetX - cursorX) * 0.25;
+ *   cursorY += (targetY - cursorY) * 0.25;
+ *   
+ *   const size = cursor.classList.contains('attracted') ? 40 : 12;
+ *   cursor.style.transform = `translate(${cursorX - size}px, ${cursorY - size}px)`;
+ *   
+ *   requestAnimationFrame(animateCursor);
+ * }
+ * animateCursor();
+ */
+
+
+/**
+ * ═══════════════════════════════════════════════════════════════════════════
+ * 16. CAUSTICS (Световые узоры)
+ * ═══════════════════════════════════════════════════════════════════════════
+ *
+ * НАЗНАЧЕНИЕ:
+ * Плавающие световые паттерны как от воды в бассейне.
+ * Активируются при включении режима.
+ *
+ * ТЕХНИКА:
+ * - Несколько radial-gradient с разными позициями
+ * - Анимация background-position + transform
+ */
+
+.caustics-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1s ease;
+  
+  background: 
+    radial-gradient(ellipse 100px 100px at 20% 30%, rgba(0, 212, 255, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse 80px 120px at 70% 60%, rgba(139, 92, 246, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse 120px 80px at 40% 80%, rgba(0, 255, 136, 0.05) 0%, transparent 50%);
+  
+  animation: causticsMove 8s ease-in-out infinite;
+}
+
+.caustics-layer.active {
+  opacity: 1;
+}
+
+@keyframes causticsMove {
+  0%, 100% { 
+    background-position: 0% 0%, 100% 100%, 50% 50%;
+    transform: scale(1) rotate(0deg);
+  }
+  33% { 
+    background-position: 30% 20%, 70% 80%, 20% 60%;
+    transform: scale(1.1) rotate(2deg);
+  }
+  66% { 
+    background-position: 60% 40%, 40% 60%, 80% 30%;
+    transform: scale(0.95) rotate(-2deg);
+  }
+}
+
+
+/**
+ * ═══════════════════════════════════════════════════════════════════════════
+ * 17. ELASTIC CONNECTIONS (Эластичные связи)
+ * ═══════════════════════════════════════════════════════════════════════════
+ *
+ * НАЗНАЧЕНИЕ:
+ * SVG линии между элементами, которые натягиваются при наклоне.
+ * Визуализируют связь между CTA и связанными элементами.
+ *
+ * ТЕХНИКА:
+ * - SVG с path элементами
+ * - Bezier-кривые с динамическими контрольными точками
+ * - Opacity зависит от состояния
+ */
+
+.elastic-svg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  overflow: visible;
+}
+
+.elastic-line {
+  fill: none;
+  stroke: url(#elastic-gradient);
+  stroke-width: 1;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.elastic-line.visible {
+  opacity: 0.4;
+}
+
+/*
+ * SVG градиент:
+ * 
+ * <defs>
+ *   <linearGradient id="elastic-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+ *     <stop offset="0%" style="stop-color:var(--accent-cyan);stop-opacity:0.6" />
+ *     <stop offset="100%" style="stop-color:var(--accent-violet);stop-opacity:0.2" />
+ *   </linearGradient>
+ * </defs>
+ *
+ * JavaScript для обновления линий:
+ *
+ * function updateElasticConnections(offsetX, offsetY) {
+ *   elasticLines.forEach((line, i) => {
+ *     const tension = Math.sqrt(offsetX**2 + offsetY**2) / maxRotation;
+ *     const controlOffset = 30 + tension * 20;
+ *     
+ *     const midX = (line.startX + line.endX) / 2;
+ *     const midY = (line.startY + line.endY) / 2;
+ *     const ctrlX = midX + offsetX * (i + 1) * 2;
+ *     const ctrlY = midY - offsetY * (i + 1) * 2 - controlOffset;
+ *     
+ *     const d = `M ${line.startX} ${line.startY} Q ${ctrlX} ${ctrlY} ${line.endX} ${line.endY}`;
+ *     line.path.setAttribute('d', d);
+ *     line.path.classList.add('visible');
+ *   });
+ * }
+ */
+
+
+/**
+ * ═══════════════════════════════════════════════════════════════════════════
+ * 18. PRESSURE SENSITIVITY (Чувствительность нажатия)
+ * ═══════════════════════════════════════════════════════════════════════════
+ *
+ * НАЗНАЧЕНИЕ:
+ * Симуляция 3D Touch — чем дольше держишь, тем глубже "вдавливается" кнопка.
+ *
+ * ТЕХНИКА:
+ * - Отслеживание времени нажатия
+ * - Постепенное увеличение "глубины"
+ * - Внутреннее свечение при максимальном нажатии
+ * - Haptic feedback на контрольных точках
+ */
+
+.toggle-btn.pressing {
+  /* Состояние активного нажатия */
+}
+
+/*
+ * JavaScript реализация:
+ *
+ * let pressStartTime = 0;
+ * let pressureLevel = 0;
+ * let isPressing = false;
+ *
+ * function startPressure() {
+ *   pressStartTime = Date.now();
+ *   pressureLevel = 0;
+ *   isPressing = true;
+ *   toggleBtn.classList.add('pressing');
+ *   
+ *   function updatePressure() {
+ *     if (!isPressing) return;
+ *     
+ *     const elapsed = Date.now() - pressStartTime;
+ *     pressureLevel = Math.min(1, elapsed / 300); // 300ms до максимума
+ *     
+ *     // Визуальные эффекты
+ *     const zOffset = 45 - pressureLevel * 40;           // Глубина
+ *     const scaleDown = 1 - pressureLevel * 0.18;        // Сжатие
+ *     const innerGlow = pressureLevel * 0.5;             // Внутреннее свечение
+ *     
+ *     toggleBtn.style.transform = `translateZ(${zOffset}px) scale(${scaleDown})`;
+ *     toggleBtn.style.boxShadow = `
+ *       inset 0 ${8 + pressureLevel * 15}px ${25 + pressureLevel * 25}px rgba(0, 212, 255, ${innerGlow}),
+ *       ...
+ *     `;
+ *     
+ *     // Haptic feedback на контрольных точках
+ *     if (navigator.vibrate) {
+ *       if (pressureLevel > 0.25 && pressureLevel < 0.27) navigator.vibrate(8);
+ *       if (pressureLevel > 0.5 && pressureLevel < 0.52) navigator.vibrate(12);
+ *       if (pressureLevel > 0.85 && pressureLevel < 0.87) navigator.vibrate(25);
+ *     }
+ *     
+ *     if (pressureLevel < 1) {
+ *       requestAnimationFrame(updatePressure);
+ *     }
+ *   }
+ *   
+ *   requestAnimationFrame(updatePressure);
+ * }
+ *
+ * function endPressure() {
+ *   isPressing = false;
+ *   
+ *   // Пружинный возврат
+ *   function springBack() {
+ *     pressureLevel *= 0.65;
+ *     if (pressureLevel > 0.01) {
+ *       // Обновить стили
+ *       requestAnimationFrame(springBack);
+ *     } else {
+ *       // Сброс
+ *       toggleBtn.style.transform = '';
+ *       toggleBtn.style.boxShadow = '';
+ *     }
+ *   }
+ *   requestAnimationFrame(springBack);
+ * }
+ */
+
+
+/**
+ * ═══════════════════════════════════════════════════════════════════════════
+ * 19. LIQUID GLASS (Жидкое стекло)
+ * ═══════════════════════════════════════════════════════════════════════════
+ *
+ * НАЗНАЧЕНИЕ:
+ * Карточка слегка "деформируется" при касании — как желе.
+ *
+ * ТЕХНИКА:
+ * - skew() для наклона
+ * - Динамический border-radius
+ * - scale() для эффекта выпуклости
+ */
+
+.glass-card.liquid-touch {
+  transition: transform 0.1s ease-out, border-radius 0.3s ease;
+}
+
+/*
+ * JavaScript реализация:
+ *
+ * function applyLiquidEffect(touchX, touchY, pressure = 0.5) {
+ *   glassCard.classList.add('liquid-touch');
+ *   
+ *   const rect = glassCard.getBoundingClientRect();
+ *   const relX = (touchX - rect.left) / rect.width - 0.5;  // -0.5 to 0.5
+ *   const relY = (touchY - rect.top) / rect.height - 0.5;
+ *   
+ *   // Деформация
+ *   const skewX = relX * pressure * 2;
+ *   const skewY = relY * pressure * 2;
+ *   const bulge = 1 + pressure * 0.02;
+ *   
+ *   glassCard.style.transform = `skew(${skewX}deg, ${skewY}deg) scale(${bulge})`;
+ *   
+ *   // Асимметричные углы
+ *   const tl = 24 - relX * pressure * 8 - relY * pressure * 8;
+ *   const tr = 24 + relX * pressure * 8 - relY * pressure * 8;
+ *   const br = 24 + relX * pressure * 8 + relY * pressure * 8;
+ *   const bl = 24 - relX * pressure * 8 + relY * pressure * 8;
+ *   
+ *   glassCard.style.borderRadius = `${tl}px ${tr}px ${br}px ${bl}px`;
+ *   
+ *   // Возврат к норме
+ *   setTimeout(() => {
+ *     glassCard.style.transform = '';
+ *     glassCard.style.borderRadius = '24px';
+ *   }, 300);
+ * }
+ */
+
+
+/**
+ * ═══════════════════════════════════════════════════════════════════════════
+ * 20. CONTEXT-AWARE THEME (Контекстная тема)
+ * ═══════════════════════════════════════════════════════════════════════════
+ *
+ * НАЗНАЧЕНИЕ:
+ * Цветовая схема автоматически меняется в зависимости от времени суток.
+ *
+ * ТЕМЫ:
+ * - Утро (6-12): тёплые оранжевые тона
+ * - День (12-18): яркие голубые
+ * - Вечер (18-22): фиолетовые
+ * - Ночь (22-6): глубокие синие
+ */
+
+/*
+ * JavaScript реализация:
+ *
+ * function updateTimeTheme() {
+ *   const hour = new Date().getHours();
+ *   let theme, icon, text;
+ *   
+ *   if (hour >= 6 && hour < 12) {
+ *     theme = 'morning';
+ *     icon = '🌅';
+ *     text = 'Утро';
+ *     document.documentElement.style.setProperty('--accent-cyan', '#ff9500');
+ *     document.documentElement.style.setProperty('--accent-magenta', '#ff6b35');
+ *     document.documentElement.style.setProperty('--accent-violet', '#ff8c42');
+ *     document.documentElement.style.setProperty('--accent-green', '#ffd93d');
+ *   } else if (hour >= 12 && hour < 18) {
+ *     theme = 'day';
+ *     icon = '☀️';
+ *     text = 'День';
+ *     document.documentElement.style.setProperty('--accent-cyan', '#00d4ff');
+ *     document.documentElement.style.setProperty('--accent-magenta', '#00b4d8');
+ *     document.documentElement.style.setProperty('--accent-violet', '#0096c7');
+ *     document.documentElement.style.setProperty('--accent-green', '#48cae4');
+ *   } else if (hour >= 18 && hour < 22) {
+ *     theme = 'evening';
+ *     icon = '🌆';
+ *     text = 'Вечер';
+ *     document.documentElement.style.setProperty('--accent-cyan', '#8b5cf6');
+ *     document.documentElement.style.setProperty('--accent-magenta', '#a855f7');
+ *     document.documentElement.style.setProperty('--accent-violet', '#7c3aed');
+ *     document.documentElement.style.setProperty('--accent-green', '#c084fc');
+ *   } else {
+ *     theme = 'night';
+ *     icon = '🌙';
+ *     text = 'Ночь';
+ *     // Дефолтные цвета
+ *   }
+ *   
+ *   timeIcon.textContent = icon;
+ *   timeText.textContent = text;
+ * }
+ *
+ * updateTimeTheme();
+ * setInterval(updateTimeTheme, 60000); // Проверка каждую минуту
+ */
+
+
+/**
+ * ═══════════════════════════════════════════════════════════════════════════
+ * 21. MORPHING ICONS (Трансформация иконок)
+ * ═══════════════════════════════════════════════════════════════════════════
+ *
+ * НАЗНАЧЕНИЕ:
+ * Иконки плавно трансформируются друг в друга вместо мгновенной замены.
+ *
+ * ТЕХНИКА:
+ * - Две иконки в одном контейнере
+ * - Переключение через opacity + scale + rotate
+ * - Перекрёстное затухание
+ */
+
+.toggle-icon-wrapper {
+  position: relative;
+  width: 48px;
+  height: 48px;
+}
+
+.toggle-icon {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+  transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.toggle-icon.hidden {
+  opacity: 0;
+  transform: scale(0.5) rotate(-180deg);
+}
+
+.toggle-icon.visible {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+
+/*
+ * JavaScript:
+ *
+ * function morphIcon(toActive) {
+ *   if (toActive) {
+ *     iconOff.classList.remove('visible');
+ *     iconOff.classList.add('hidden');
+ *     
+ *     setTimeout(() => {
+ *       iconOn.classList.remove('hidden');
+ *       iconOn.classList.add('visible');
+ *     }, 150);
+ *   } else {
+ *     // Обратная трансформация
+ *   }
+ * }
+ */
+
+
+/**
+ * ═══════════════════════════════════════════════════════════════════════════
+ * 22. STAGGERED ANIMATIONS (Каскадные анимации)
+ * ═══════════════════════════════════════════════════════════════════════════
+ *
+ * НАЗНАЧЕНИЕ:
+ * Элементы появляются/изменяются не одновременно, а "волной".
+ *
+ * ТЕХНИКА:
+ * - animation-delay через CSS переменные или nth-child
+ * - setTimeout с инкрементом в JavaScript
+ */
+
+/* CSS вариант */
+.domain-chip {
+  animation: fadeIn 0.4s ease-out backwards;
+}
+
+.domain-chip:nth-child(1) { animation-delay: 0.05s; }
+.domain-chip:nth-child(2) { animation-delay: 0.10s; }
+.domain-chip:nth-child(3) { animation-delay: 0.15s; }
+.domain-chip:nth-child(4) { animation-delay: 0.20s; }
+.domain-chip:nth-child(5) { animation-delay: 0.25s; }
+.domain-chip:nth-child(6) { animation-delay: 0.30s; }
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/*
+ * JavaScript вариант:
+ *
+ * domainChips.forEach((chip, i) => {
+ *   setTimeout(() => {
+ *     chip.classList.add('active');
+ *   }, i * 50); // 50ms между каждым
+ * });
+ */
+
+
+/**
+ * ═══════════════════════════════════════════════════════════════════════════
+ * 23. TYPOGRAPHY BLENDING (Типографика)
+ * ═══════════════════════════════════════════════════════════════════════════
+ *
+ * НАЗНАЧЕНИЕ:
+ * Иерархия текста через прозрачность, blend-mode и градиенты.
+ *
+ * ТЕХНИКА:
+ * - Основной текст: высокий контраст
+ * - Вторичный: mix-blend-mode + пониженная opacity
+ * - Заголовки: градиентный текст
+ */
+
+/* Основной текст */
+.text-primary {
+  color: rgba(255, 255, 255, 0.95);
+}
+
+/* Вторичный текст — "вплавлен" в фон */
+.text-secondary {
+  color: rgba(255, 255, 255, 0.6);
+  mix-blend-mode: plus-lighter;
+  opacity: 0.8;
+}
+
+/* Приглушённый текст */
+.text-muted {
+  color: rgba(255, 255, 255, 0.4);
+  mix-blend-mode: overlay;
+  opacity: 0.6;
+}
+
+/* Градиентный заголовок */
+.text-gradient {
+  background: linear-gradient(135deg, #fff 0%, rgba(255, 255, 255, 0.8) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Акцентный текст */
+.text-accent {
+  color: var(--accent-cyan);
+  text-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+}
+
+
+/**
+ * ═══════════════════════════════════════════════════════════════════════════
+ * 24. SOUND DESIGN (Звуковой дизайн)
+ * ═══════════════════════════════════════════════════════════════════════════
+ *
+ * НАЗНАЧЕНИЕ:
+ * Тихие, приятные звуки при взаимодействии.
+ *
+ * ТЕХНИКА:
+ * - Web Audio API для генерации звуков
+ * - Oscillator + GainNode
+ * - Разные частоты и огибающие для разных действий
+ */
+
+/*
+ * JavaScript реализация:
+ *
+ * const AudioContext = window.AudioContext || window.webkitAudioContext;
+ * let audioCtx = null;
+ *
+ * function initAudio() {
+ *   if (!audioCtx) audioCtx = new AudioContext();
+ * }
+ *
+ * function playSound(type) {
+ *   if (!audioCtx) return;
+ *   
+ *   const oscillator = audioCtx.createOscillator();
+ *   const gainNode = audioCtx.createGain();
+ *   oscillator.connect(gainNode);
+ *   gainNode.connect(audioCtx.destination);
+ *   
+ *   switch(type) {
+ *     case 'click':
+ *       oscillator.frequency.setValueAtTime(800, audioCtx.currentTime);
+ *       oscillator.frequency.exponentialRampToValueAtTime(400, audioCtx.currentTime + 0.1);
+ *       gainNode.gain.setValueAtTime(0.1, audioCtx.currentTime);
+ *       gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.1);
+ *       oscillator.start();
+ *       oscillator.stop(audioCtx.currentTime + 0.1);
+ *       break;
+ *       
+ *     case 'activate':
+ *       oscillator.frequency.setValueAtTime(400, audioCtx.currentTime);
+ *       oscillator.frequency.exponentialRampToValueAtTime(1200, audioCtx.currentTime + 0.3);
+ *       gainNode.gain.setValueAtTime(0.08, audioCtx.currentTime);
+ *       gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+ *       oscillator.start();
+ *       oscillator.stop(audioCtx.currentTime + 0.3);
+ *       break;
+ *       
+ *     case 'deactivate':
+ *       oscillator.frequency.setValueAtTime(800, audioCtx.currentTime);
+ *       oscillator.frequency.exponentialRampToValueAtTime(300, audioCtx.currentTime + 0.2);
+ *       gainNode.gain.setValueAtTime(0.08, audioCtx.currentTime);
+ *       gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.2);
+ *       oscillator.start();
+ *       oscillator.stop(audioCtx.currentTime + 0.2);
+ *       break;
+ *       
+ *     case 'hover':
+ *       oscillator.frequency.setValueAtTime(600, audioCtx.currentTime);
+ *       gainNode.gain.setValueAtTime(0.03, audioCtx.currentTime);
+ *       gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.05);
+ *       oscillator.start();
+ *       oscillator.stop(audioCtx.currentTime + 0.05);
+ *       break;
+ *   }
+ * }
+ */
+
+
+/**
+ * ═══════════════════════════════════════════════════════════════════════════
+ * 25. HAPTIC FEEDBACK (Тактильная отдача)
+ * ═══════════════════════════════════════════════════════════════════════════
+ *
+ * НАЗНАЧЕНИЕ:
+ * Вибрация устройства при взаимодействии.
+ *
+ * ПАТТЕРНЫ:
+ * - Короткий клик: 8ms
+ * - Успех: [10, 30, 10] (вибрация-пауза-вибрация)
+ * - Предупреждение: [20, 20, 20, 20]
+ */
+
+/*
+ * JavaScript:
+ *
+ * // Проверка поддержки
+ * if (navigator.vibrate) {
+ *   
+ *   // Простой клик
+ *   navigator.vibrate(8);
+ *   
+ *   // Паттерн успеха
+ *   navigator.vibrate([10, 30, 10]);
+ *   
+ *   // Паттерн предупреждения
+ *   navigator.vibrate([20, 20, 20, 20]);
+ *   
+ *   // Длинная вибрация
+ *   navigator.vibrate(100);
+ *   
+ *   // Отмена вибрации
+ *   navigator.vibrate(0);
+ * }
+ */
+
+
+/**
+ * ═══════════════════════════════════════════════════════════════════════════
+ * 26. MICRO-INTERACTIONS (Микровзаимодействия)
+ * ═══════════════════════════════════════════════════════════════════════════
+ *
+ * НАЗНАЧЕНИЕ:
+ * Мелкие визуальные реакции на действия пользователя.
+ *
+ * ПРИМЕРЫ:
+ * - Hover: подъём + тень + подсветка границы
+ * - Active: сжатие + погружение
+ * - Focus: свечение
+ */
+
+.interactive-element {
+  transition: all 0.3s ease;
+}
+
+.interactive-element:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 212, 255, 0.15);
+  border-color: var(--accent-cyan);
+}
+
+.interactive-element:active {
+  transform: translateY(0) scale(0.98);
+  transition: all 0.1s ease;
+}
+
+.interactive-element:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.3);
+}
+
+
+/**
+ * ═══════════════════════════════════════════════════════════════════════════
+ * ПРИЛОЖЕНИЕ: ПОЛНАЯ АРХИТЕКТУРА СИСТЕМЫ
+ * ═══════════════════════════════════════════════════════════════════════════
+ *
+ * ┌─────────────────────────────────────────────────────────────────────────┐
+ * │                         USER INTERACTION                                │
+ * │                    (Touch / Mouse / Keyboard)                           │
+ * └────────────────────────────────┬────────────────────────────────────────┘
+ *                                  │
+ *                                  ▼
+ * ┌─────────────────────────────────────────────────────────────────────────┐
+ * │                         INPUT PROCESSING                                │
+ * │  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐    │
+ * │  │   Touch     │  │   Mouse     │  │  Pressure   │  │   Idle      │    │
+ * │  │  Controller │  │  Controller │  │  Detector   │  │  Detector   │    │
+ * │  └─────────────┘  └─────────────┘  └─────────────┘  └─────────────┘    │
+ * └────────────────────────────────┬────────────────────────────────────────┘
+ *                                  │
+ *                                  ▼
+ * ┌─────────────────────────────────────────────────────────────────────────┐
+ * │                         PHYSICS ENGINE                                  │
+ * │  ┌─────────────────────────────────────────────────────────────────┐   │
+ * │  │                      Spring System                               │   │
+ * │  │   target → force → velocity → damping → current position        │   │
+ * │  └─────────────────────────────────────────────────────────────────┘   │
+ * │  ┌─────────────────────────────────────────────────────────────────┐   │
+ * │  │                    Text Inertia System                           │   │
+ * │  │   Per-element randomized: stiffness, damping, delay, maxOffset   │   │
+ * │  └─────────────────────────────────────────────────────────────────┘   │
+ * └────────────────────────────────┬────────────────────────────────────────┘
+ *                                  │
+ *           ┌──────────────────────┼──────────────────────┐
+ *           ▼                      ▼                      ▼
+ * ┌─────────────────┐  ┌─────────────────┐  ┌─────────────────┐
+ * │   3D TRANSFORM  │  │ DYNAMIC SHADOWS │  │   Z-STRETCH     │
+ * │  rotateX/Y/Z    │  │  position/blur  │  │  depth increase │
+ * └─────────────────┘  └─────────────────┘  └─────────────────┘
+ *           │                      │                      │
+ *           └──────────────────────┼──────────────────────┘
+ *                                  ▼
+ * ┌─────────────────────────────────────────────────────────────────────────┐
+ * │                          VISUAL LAYERS                                  │
+ * ├─────────────────────────────────────────────────────────────────────────┤
+ * │  +45-60px  │ CTA Button + Pulse Rings + Gem Effects                    │
+ * │  +20-35px  │ Icons + Status Badges                                     │
+ * │  +10-20px  │ Headers + Titles (with text inertia)                      │
+ * │   +5-10px  │ Content Cards + Domain Chips                              │
+ * │    +2-5px  │ Secondary Info + Footer                                   │
+ * │      0px   │ ═══════════ GLASS CARD ═══════════                        │
+ * │            │ (Glassmorphism + Noise + Specular + Liquid)               │
+ * │   -0.2-0.5 │ Aurora Blobs (Reverse Parallax)                           │
+ * │            │ + Caustics Layer (when active)                            │
+ * └─────────────────────────────────────────────────────────────────────────┘
+ *                                  │
+ *                                  ▼
+ * ┌─────────────────────────────────────────────────────────────────────────┐
+ * │                           FEEDBACK                                      │
+ * │  ┌───────────┐  ┌───────────┐  ┌───────────┐  ┌───────────┐            │
+ * │  │  Visual   │  │   Sound   │  │  Haptic   │  │  Cursor   │            │
+ * │  │ Feedback  │  │  Design   │  │ Vibration │  │ Magnetic  │            │
+ * │  └───────────┘  └───────────┘  └───────────┘  └───────────┘            │
+ * └─────────────────────────────────────────────────────────────────────────┘
+ *
+ *
+ * FLOW ПОЛЬЗОВАТЕЛЬСКОГО ВЗАИМОДЕЙСТВИЯ:
+ * ═══════════════════════════════════════
+ *
+ * 1. Пользователь касается экрана / двигает мышь
+ *    ↓
+ * 2. Input Controller определяет тип и координаты
+ *    ↓
+ * 3. Spring Physics вычисляет новую позицию с инерцией
+ *    ↓
+ * 4. Параллельно:
+ *    ├─ 3D Transform применяет rotateX/Y
+ *    ├─ Dynamic Shadows обновляют направление/интенсивность
+ *    ├─ Z-Stretch увеличивает глубину элементов
+ *    └─ Text Inertia сдвигает текст внутри элементов
+ *    ↓
+ * 5. Feedback:
+ *    ├─ Magnetic Cursor притягивается к targets
+ *    ├─ Sound Design проигрывает звуки
+ *    └─ Haptic Feedback вибрирует
+ *    ↓
+ * 6. При бездействии 3+ сек → Breathing UI активируется
+ *
+ *
+ * ═══════════════════════════════════════════════════════════════════════════
+ * КОНЕЦ ДОКУМЕНТАЦИИ
+ * ═══════════════════════════════════════════════════════════════════════════
+ */
